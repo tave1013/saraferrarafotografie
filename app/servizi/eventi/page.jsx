@@ -64,7 +64,7 @@ export default function EventiPage() {
             Hai organizzato qualcosa di speciale. Non lasciare che quei momenti restino solo nella memoria, lascia che diventino storie da raccontare ai tuoi clienti.
           </p>
           <div className="hero-btns">
-            <a href="https://calendly.com/sara-ferrara" className="btn-primary">Prenota la call gratuita</a>
+            <a href="https://calendly.com/sara-ferrara" className="btn-primary">Prenota chiamata gratuita</a>
             <Link href="/#portfolio" className="btn-ghost">Vedi il portfolio</Link>
           </div>
           <div className="urgency-badge">
@@ -243,10 +243,10 @@ export default function EventiPage() {
             Il tuo prossimo evento<br />merita foto che <em>restano.</em>
           </h2>
           <p className="sv-cta-sub">
-            Prenota la call gratuita di 30 minuti. Raccontami l'evento, costruiamo insieme il reportage perfetto.
+            Prenota chiamata gratuita di 30 minuti. Raccontami l'evento, costruiamo insieme il reportage perfetto.
           </p>
           <a href="https://calendly.com/sara-ferrara" className="btn-white">
-            Prenota la call gratuita →
+            Prenota chiamata gratuita →
           </a>
           <p className="sv-cta-note">Nessun impegno · Gratuita · 30 minuti</p>
         </div>

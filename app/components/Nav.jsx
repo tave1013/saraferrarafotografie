@@ -36,7 +36,7 @@ export default function Nav() {
         <Link href="/#about"    onClick={() => setOpen(false)}>Chi sono</Link>
         <Link href="/#servizi"  onClick={() => setOpen(false)}>Servizi</Link>
         <Link href="/#casi-studio"onClick={() => setOpen(false)}>Casi studio</Link>
-        <Link href="/#contatti" onClick={() => setOpen(false)}>Prenota la call</Link>
+        <Link href="/#contatti" onClick={() => setOpen(false)}>Prenota chiamata gratuita</Link>
       </div>
     </>
   );

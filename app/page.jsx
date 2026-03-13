@@ -100,8 +100,9 @@ const FAQS = [
 export default function HomePage() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [openFaq, setOpenFaq]             = useState(null);
-  const [carouselIndex, setCarouselIndex] = useState(0);
-  const trackRef                          = useRef(null);
+  const carouselWrapRef                    = useRef(null);
+  const trackRef                           = useRef(null);
+  const loopedCarouselItems                = [...CAROUSEL_ITEMS, ...CAROUSEL_ITEMS, ...CAROUSEL_ITEMS];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -117,16 +118,63 @@ export default function HomePage() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const moveCarousel = (dir) => {
+  useEffect(() => {
+    const wrap = carouselWrapRef.current;
     const track = trackRef.current;
-    if (!track) return;
-    const cards   = track.querySelectorAll('.carousel-card');
-    const w       = window.innerWidth;
-    const visible = w <= 600 ? 1 : w <= 900 ? 1.2 : 3;
-    const max     = Math.max(0, cards.length - Math.floor(visible));
-    const next    = Math.max(0, Math.min(carouselIndex + dir, max));
-    setCarouselIndex(next);
-    track.style.transform = `translateX(-${next * (cards[0].offsetWidth + 24)}px)`;
+    if (!wrap || !track) return;
+
+    const centerOnMiddleSet = () => {
+      const singleSetWidth = track.scrollWidth / 3;
+      if (singleSetWidth > 0) wrap.scrollLeft = singleSetWidth;
+    };
+
+    const id = requestAnimationFrame(centerOnMiddleSet);
+    window.addEventListener('resize', centerOnMiddleSet);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener('resize', centerOnMiddleSet);
+    };
+  }, []);
+
+  useEffect(() => {
+    const wrap = carouselWrapRef.current;
+    const track = trackRef.current;
+    if (!wrap || !track) return;
+
+    let rafId = null;
+    const handleLoopingScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const singleSetWidth = track.scrollWidth / 3;
+        if (!singleSetWidth) return;
+
+        if (wrap.scrollLeft <= singleSetWidth * 0.5) {
+          wrap.scrollLeft += singleSetWidth;
+        } else if (wrap.scrollLeft >= singleSetWidth * 1.5) {
+          wrap.scrollLeft -= singleSetWidth;
+        }
+      });
+    };
+
+    wrap.addEventListener('scroll', handleLoopingScroll, { passive: true });
+    return () => {
+      wrap.removeEventListener('scroll', handleLoopingScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const moveCarousel = (dir) => {
+    const wrap = carouselWrapRef.current;
+    const track = trackRef.current;
+    if (!wrap || !track) return;
+
+    const cards = track.querySelectorAll('.carousel-card');
+    if (!cards.length) return;
+
+    const cardGap = parseFloat(window.getComputedStyle(track).gap || '24') || 24;
+    const step = cards[0].offsetWidth + cardGap;
+
+    wrap.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
   return (
@@ -147,7 +195,7 @@ export default function HomePage() {
 
       {/* ── MOBILE NAV ── */}
       <div className={`mobile-nav ${mobileNavOpen ? 'open' : ''}`}>
-        {[['about','Chi sono'],['servizi','Servizi'],['casi-studio','Casi studio'],['contatti','Prenota la call']].map(([id, label]) => (
+        {[['about','Chi sono'],['servizi','Servizi'],['casi-studio','Casi studio'],['contatti','Prenota chiamata gratuita']].map(([id, label]) => (
           <a key={id} onClick={() => scrollTo(id)}>{label}</a>
         ))}
       </div>
@@ -156,6 +204,10 @@ export default function HomePage() {
       <section className="hero">
         <div className="hero-text fade-up">
           <div className="hero-eyebrow">Fotografia Food & Beverage</div>
+          <div className="urgency-badge">
+            <span className="urgency-dot" />
+            Solo 2 posti disponibili questo mese
+          </div>
           <h1 className="hero-title">
             Le tue foto<br />devono far<br /><em>vendere,</em><br />non solo piacere.
           </h1>
@@ -163,12 +215,8 @@ export default function HomePage() {
             Trasformo la tua identità visiva in un racconto autentico che parla davvero al tuo pubblico e porta clienti.
           </p>
           <div className="hero-btns">
-            <button className="btn-primary" onClick={() => scrollTo('contatti')}>Prenota la call gratuita</button>
+            <button className="btn-primary" onClick={() => scrollTo('contatti')}>Prenota chiamata gratuita</button>
             <button className="btn-ghost"   onClick={() => scrollTo('portfolio')}>Vedi il portfolio</button>
-          </div>
-          <div className="urgency-badge">
-            <span className="urgency-dot" />
-            Solo 2 posti disponibili questo mese
           </div>
         </div>
 
@@ -234,7 +282,10 @@ export default function HomePage() {
         <div className="services-header">
           <div>
             <div className="section-eyebrow">Cosa faccio</div>
-            <h2 className="section-title">Servizi pensati<br />per <em>far crescere</em><br />la tua attività.</h2>
+            <h2 className="section-title services-title">
+              <span className="services-title-line1">Servizi pensati per <em>far crescere</em></span><br />
+              <span>la tua attività.</span>
+            </h2>
           </div>
           <button className="btn-primary" style={{ alignSelf: 'flex-end' }} onClick={() => scrollTo('contatti')}>
             Richiedi un preventivo
@@ -293,10 +344,10 @@ export default function HomePage() {
           <div className="section-eyebrow">Casi studio</div>
           <h2 className="section-title">Quello che ho fatto<br />per i miei <em>clienti.</em></h2>
         </div>
-        <div className="carousel-track-wrap">
+        <div className="carousel-track-wrap" ref={carouselWrapRef}>
           <div className="carousel-track" ref={trackRef}>
-            {CAROUSEL_ITEMS.map((c, i) => (
-              <div key={i} className="carousel-card">
+            {loopedCarouselItems.map((c, i) => (
+              <div key={`${c.src}-${i}`} className="carousel-card">
                 <div className="carousel-img">
                   <Image
                     src={c.src}
@@ -345,7 +396,7 @@ export default function HomePage() {
       {/* ── HOW I WORK ── */}
       <section className="how" id="come-lavoro">
         <div className="section-eyebrow">Il mio processo</div>
-        <h2 className="section-title">Come lavoro<br />con <em>te.</em></h2>
+        <h2 className="section-title">Come lavoro con <em>te.</em></h2>
         <div className="steps fade-up">
           {[
             { n: '1', title: 'Call conoscitiva',   desc: '30 minuti gratuiti per capire il tuo progetto, i tuoi obiettivi e cosa stai cercando. Senza impegno.' },
@@ -396,7 +447,7 @@ export default function HomePage() {
           Prenota la tua call conoscitiva gratuita di 30 minuti. Capiamo insieme cosa ti serve e costruiamo il percorso giusto per te.
         </p>
         <a href="https://calendly.com/sara-ferrara" className="btn-white">
-          Prenota la call gratuita →
+          Prenota chiamata gratuita →
         </a>
       </section>
 
@@ -415,10 +466,51 @@ export default function HomePage() {
           </div>
           <div className="footer-col">
             <h5>Contatti</h5>
-            <a href="mailto:ferrara.sara97@gmail.com">ferrara.sara97@gmail.com</a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer">Facebook</a>
-            <a onClick={() => scrollTo('contatti')}>Prenota la call</a>
+            <a className="footer-contact-link" href="mailto:ferrara.sara97@gmail.com">
+              <span className="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8"/>
+                  <path d="M4 7l8 6 8-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </span>
+              ferrara.sara97@gmail.com
+            </a>
+            <a className="footer-contact-link" href="https://instagram.com" target="_blank" rel="noreferrer">
+              <span className="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" strokeWidth="1.8"/>
+                  <circle cx="12" cy="12" r="3.6" stroke="currentColor" strokeWidth="1.8"/>
+                  <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>
+                </svg>
+              </span>
+              Instagram
+            </a>
+            <a className="footer-contact-link" href="https://facebook.com" target="_blank" rel="noreferrer">
+              <span className="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13.5 20v-6.3h2.4l.5-2.7h-2.9V9.5c0-.9.4-1.6 1.7-1.6h1.3V5.5c-.4-.1-1.3-.2-2.4-.2-2.4 0-4 1.5-4 4.2V11H8v2.7h2.1V20h3.4Z" fill="currentColor"/>
+                </svg>
+              </span>
+              Facebook
+            </a>
+            <a className="footer-contact-link" href="https://www.whatsapp.com/" target="_blank" rel="noreferrer">
+              <span className="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 4.2a7.8 7.8 0 0 0-6.8 11.6L4.3 20l4.4-1.1A7.8 7.8 0 1 0 12 4.2Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
+                  <path d="M9.3 9.5c.2-.4.4-.4.7-.4h.6c.2 0 .4 0 .5.3l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.1-.2.3 0 .5.3.6.9 1.2 1.5 1.5.2.1.3 0 .5 0l.6-.4c.2-.1.4-.1.6 0l1.7.7c.3.1.3.3.3.5v.6c0 .3-.1.5-.4.7-.4.3-1 .5-1.6.4-1.2-.2-2.8-1-4-2.2-1.2-1.2-2-2.8-2.2-4-.1-.6.1-1.2.4-1.6Z" fill="currentColor"/>
+                </svg>
+              </span>
+              WhatsApp
+            </a>
+            <a className="footer-contact-link" onClick={() => scrollTo('contatti')}>
+              <span className="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" strokeWidth="1.8"/>
+                  <path d="M8 3.8v2.4M16 3.8v2.4M8 11h8M8 15h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+                </svg>
+              </span>
+              Prenota la call
+            </a>
           </div>
         </div>
         <div className="footer-bottom">

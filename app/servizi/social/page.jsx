@@ -68,7 +68,7 @@ export default function SocialPage() {
             Contenuti fotografici programmati ogni 1 o 2 mesi. Un profilo coerente, riconoscibile, che racconta davvero chi sei e fa riempire i tavoli.
           </p>
           <div className="hero-btns">
-            <a href="https://calendly.com/sara-ferrara" className="btn-primary">Prenota la call gratuita</a>
+            <a href="https://calendly.com/sara-ferrara" className="btn-primary">Prenota chiamata gratuita</a>
             <Link href="/#portfolio" className="btn-ghost">Vedi il portfolio</Link>
           </div>
           <div className="urgency-badge">
@@ -211,10 +211,10 @@ export default function SocialPage() {
             Il tuo profilo può<br /><em>fare molto di più.</em>
           </h2>
           <p className="sv-cta-sub">
-            Prenota la call gratuita di 30 minuti. Parliamo del tuo locale e costruiamo insieme la strategia visiva che fa la differenza.
+            Prenota chiamata gratuita di 30 minuti. Parliamo del tuo locale e costruiamo insieme la strategia visiva che fa la differenza.
           </p>
           <a href="https://calendly.com/sara-ferrara" className="btn-white">
-            Prenota la call gratuita →
+            Prenota chiamata gratuita →
           </a>
           <p className="sv-cta-note">Nessun impegno · Gratuita · 30 minuti</p>
         </div>
