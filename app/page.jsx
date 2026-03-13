@@ -283,8 +283,8 @@ export default function HomePage() {
           <div>
             <div className="section-eyebrow">Cosa faccio</div>
             <h2 className="section-title services-title">
-              <span className="services-title-line1">Servizi pensati per <em>far crescere</em></span><br />
-              <span>la tua attività.</span>
+              <span className="services-title-line1">Servizi pensati per far</span><br />
+              <span><em>crescere</em> la tua attività.</span>
             </h2>
           </div>
           <button className="btn-primary" style={{ alignSelf: 'flex-end' }} onClick={() => scrollTo('contatti')}>
