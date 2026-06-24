@@ -1,3 +1,5 @@
+import './globals.css';
+
 export const metadata = {
   title: 'Sara Ferrara | Fotografia Food & Beverage',
   description:

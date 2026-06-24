@@ -1,10 +1,12 @@
 'use client';
 
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
 import Nav from '../../components/Nav';
 import Footer from '../../components/Footer';
+import StoryCarousel from '../../components/StoryCarousel';
 import '../../styles/sara.css';
 import '../../styles/servizio.css';
 
@@ -14,12 +16,12 @@ const FAQS_LEFT = [
     a: "Serate a tema, inaugurazioni, lanci di prodotto, cene speciali, eventi privati, anniversari del locale. Se hai qualcosa in programma, parliamone, troveremo il modo giusto per raccontarlo."
   },
   {
-    q: 'Devo mandarti un brief in anticipo?',
-    a: "Non è obbligatorio, ma una chiacchierata prima dell'evento mi aiuta moltissimo. Capisco il tono, le emozioni che vuoi catturare e i momenti chiave da non perdere. È parte del mio processo."
+    q: 'In quali zone lavori e sei disponibile per trasferte?',
+    a: 'Sono basata in Brianza e opero principalmente nelle province di Milano, Monza, Como, Lecco e Varese. Sono disponibile per trasferte nel Nord Italia: se la tua attività si trova fuori da queste zone, scrivimi e valutiamo insieme come organizzare tutto nel modo migliore.'
   },
   {
-    q: 'Quante foto ricevo?',
-    a: "Dipende dalla durata e dalla complessità dell'evento. Indicativamente un evento di 3-4 ore produce tra 80 e 150 foto lavorate. Lo stabiliamo insieme nella call gratuita."
+    q: 'Come devo prepararmi per il giorno dello shooting?',
+    a: 'Non devi preoccuparti di niente, ci penso io. Prima dello shooting ti spiego esattamente cosa fare sulla base del servizio che abbiamo costruito insieme. In generale è utile che il locale sia in ordine e che ci sia qualcuno disponibile ad affiancarmi durante la giornata. Per il resto, arrivo preparata e con un piano chiaro: tutto quello che devi fare è essere te stesso.'
   },
 ];
 
@@ -117,43 +119,35 @@ export default function EventiPage() {
 
           <div className="sv-dark-box">
             <div className="section-eyebrow">La soluzione è qui</div>
-            <h3 className="sv-dark-box-title">
-              Lascia che le <em>emozioni</em><br />parlino nelle foto.
-            </h3>
-            <p className="sv-dark-box-text">
-              Raccontami l'evento che vorresti organizzare, i dettagli, l'atmosfera, le emozioni che desideri rivivere guardando le foto. Con gentilezza e attenzione realizzerò un reportage che narri ogni momento indimenticabile.
-            </p>
-            <p className="sv-dark-box-text">
-              Non otterrai solo un album fotografico digitale con cui rivivere i ricordi, avrai materiale professionale pronto da condividere con i tuoi clienti affezionati e da usare per promuovere i tuoi prossimi eventi.
-            </p>
-            <a href="https://calendly.com/sara-ferrara" className="btn-primary">
-              Parliamo del tuo evento →
-            </a>
+            <h3 className="sv-dark-box-title">Sei un social media manager?</h3>
+            <p className="sv-dark-box-text">Segui la comunicazione di un'attività e sai già quanto valgono le foto di un evento fatto bene. Il problema è che quasi nessuno fotografa pensando alla comunicazione, e ti ritrovi con materiale che non puoi usare.</p>
+
+            <p className="sv-dark-box-text">Quello che ottieni lavorando con me:</p>
+            <p className="sv-dark-box-text">• Dimmi cosa ti serve e che emozioni raccontare: al resto ci penso io</p>
+            <p className="sv-dark-box-text">• Contenuti già pronti per il piano editoriale, senza adattamenti dell'ultimo minuto</p>
+
+            <div style={{ height: '0.75rem' }} />
+            <a href="https://calendly.com/sara-ferrara" className="btn-primary">Parliamo di come collaborare →</a>
           </div>
 
         </div>
       </section>
 
       {/* ═══ GALLERY ═══ */}
-      <section className="sv-gallery">
-        <div className="sv-gallery-header">
-          <div>
-            <div className="section-eyebrow">Dal portfolio</div>
-            <h2 className="section-title">Ogni serata ha<br />la sua <em>atmosfera.</em></h2>
-          </div>
+      <section className="sv-gallery sv-gallery-carousel">
+        <StoryCarousel
+          stories={GALLERY_ITEMS.map((img, i) => ({
+            src: img.src,
+            alt: img.alt,
+            tag: `Foto ${i + 1}`,
+            title: '',
+            bg: 'var(--cream)' // fallback colore
+          }))}
+          eyebrow="Dal portfolio"
+          title="Ogni serata ha<br />la sua <em>atmosfera.</em>"
+        />
+        <div style={{ textAlign: 'right', marginTop: '-2.5rem', marginBottom: '2.5rem' }}>
           <a href="https://calendly.com/sara-ferrara" className="btn-ghost">Prenota la tua call</a>
-        </div>
-
-        <div className="sv-gallery-grid">
-          <div className="sv-img sv-tall">
-            <Image src={GALLERY_ITEMS[0].src} alt={GALLERY_ITEMS[0].alt} fill style={{ objectFit: 'cover' }} />
-          </div>
-          <div className="sv-img">
-            <Image src={GALLERY_ITEMS[1].src} alt={GALLERY_ITEMS[1].alt} fill style={{ objectFit: 'cover' }} />
-          </div>
-          <div className="sv-img">
-            <Image src={GALLERY_ITEMS[2].src} alt={GALLERY_ITEMS[2].alt} fill style={{ objectFit: 'cover' }} />
-          </div>
         </div>
       </section>
 

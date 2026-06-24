@@ -25,12 +25,12 @@ const FAQS_LEFT = [
     a: "Dipende dalla complessità del progetto. In genere un servizio A 360° richiede da mezza giornata a due giorni. Lo pianifichiamo insieme durante la call in base ai tuoi spazi e ai soggetti da fotografare."
   },
   {
-    q: "Ho già un'identità visiva? È necessario?",
-    a: "No, non è necessario. Parte del servizio è trovarla insieme. Se hai già una direzione chiara la rispettiamo e la esaltiamo. Se stai ancora capendo chi sei, costruiamo l'identità attraverso il confronto."
+    q: 'In quali zone lavori e sei disponibile per trasferte?',
+    a: 'Sono basata in Brianza e opero principalmente nelle province di Milano, Monza, Como, Lecco e Varese. Sono disponibile per trasferte nel Nord Italia: se la tua attività si trova fuori da queste zone, scrivimi e valutiamo insieme come organizzare tutto nel modo migliore.'
   },
   {
-    q: 'Le foto si possono usare anche offline?',
-    a: "Assolutamente, locandine, menù, brochure, cartelloni. Consegno i file in alta risoluzione pronti per la stampa, oltre a tutti i formati digitali ottimizzati per ogni canale."
+    q: 'Come devo prepararmi per il giorno dello shooting?',
+    a: 'Non devi preoccuparti di niente, ci penso io. Prima dello shooting ti spiego esattamente cosa fare sulla base del servizio che abbiamo costruito insieme. In generale è utile che il locale sia in ordine e che ci sia qualcuno disponibile ad affiancarmi durante la giornata. Per il resto, arrivo preparata e con un piano chiaro: tutto quello che devi fare è essere te stesso.'
   },
 ];
 
@@ -60,12 +60,12 @@ export default function A360Page() {
       <section className="sv-hero">
         <div className="sv-hero-left">
           <Link href="/#servizi" className="sv-back">← Torna ai servizi</Link>
-          <div className="hero-eyebrow">Servizio A 360°</div>
+          <div className="hero-eyebrow">Servizio Fotografico A 360°</div>
           <h1 className="hero-title">
             La tua attività<br />merita un'identità<br />visiva che <em>fa la</em><br /><em>differenza.</em>
           </h1>
           <p className="hero-sub">
-            Uno shooting completo per raccontare chi sei davvero. Foto per il sito, i social, le locandine, il menù. Tutto in una sessione strategica pensata su misura.
+            Uno shooting completo per costruire un archivio di immagini che racconta la tua attività a tutto tondo. Dall'atmosfera ai piatti, dai dettagli all'identità. Tutto in una sessione strategica pensata su misura.
           </p>
           <div className="hero-btns">
             <a href="https://calendly.com/sara-ferrara" className="btn-primary">Prenota chiamata gratuita</a>
@@ -121,18 +121,15 @@ export default function A360Page() {
 
           <div className="sv-dark-box">
             <div className="section-eyebrow">La soluzione è qui</div>
-            <h3 className="sv-dark-box-title">
-              Trova la vera <em>personalità</em><br />della tua attività.
-            </h3>
-            <p className="sv-dark-box-text">
-              Hai già un'identità visiva chiara o stai ancora capendo quali sono gli elementi caratterizzanti e i valori che vuoi comunicare? Confrontiamoci per trovarla insieme, senza fretta.
-            </p>
-            <p className="sv-dark-box-text">
-              Otterrai una raccolta di immagini personali e differenzianti con cui dare carattere alla tua comunicazione ed emergere tra i competitor. Una volta per tutte.
-            </p>
-            <a href="https://calendly.com/sara-ferrara" className="btn-primary">
-              Parliamo del tuo progetto →
-            </a>
+            <h3 className="sv-dark-box-title">Sei un social media manager?</h3>
+            <p className="sv-dark-box-text">Gestisci la strategia di un locale che non ha ancora una base fotografica solida. Sai già che senza materiale all'altezza la comunicazione non va da nessuna parte, e convincere il cliente a investirci è già metà del lavoro. Un solo shooting risolve tutto.</p>
+
+            <p className="sv-dark-box-text">Quello che ottieni lavorando con me:</p>
+            <p className="sv-dark-box-text">• Un archivio fotografico completo da cui attingere per mesi su ogni canale</p>
+            <p className="sv-dark-box-text">• Una fotografa che produce materiale pensato per la tua strategia, non per il suo portfolio</p>
+
+            <div style={{ height: '0.75rem' }} />
+            <a href="https://calendly.com/sara-ferrara" className="btn-primary">Parliamo di come collaborare →</a>
           </div>
 
         </div>
@@ -150,17 +147,17 @@ export default function A360Page() {
         <div className="sv-ottieni-intro">
           <div className="section-eyebrow">Cosa è incluso</div>
           <h2 className="section-title">Tutto quello che<br />ottieni con il <em>servizio A 360°.</em></h2>
-          <p>Non uno shooting generico, una sessione strategica costruita attorno all'identità della tua attività, con un risultato che puoi usare ovunque per anni.</p>
+          <p>Non uno shooting generico. Una sessione strategica costruita attorno all'identità della tua attività, con un risultato che puoi usare ovunque per anni.</p>
         </div>
 
         <div className="sv-benefits">
           {[
-            { n: '01', title: 'Shooting ambienti completo',     text: "Sala, cucina, terrazza, bar, dettagli architettonici. Ogni spazio del tuo locale fotografato per raccontare l'atmosfera che offri." },
-            { n: '02', title: 'Shooting piatti e prodotti',     text: "Food photography professionale che valorizza ogni elemento del menù. Colori, texture, presentazione, tutto al suo meglio." },
-            { n: '03', title: 'Shooting staff e persone',       text: "Il team che dà vita al locale. Ritratti autentici che trasmettono professionalità e umanità, il cuore di ogni attività." },
-            { n: '04', title: 'Formati per tutti i canali',     text: "Web, social, stampa, un solo shooting produce materiale ottimizzato per ogni uso. Niente file che vanno ridimensionati a mano." },
-            { n: '05', title: 'Identità visiva coerente',       text: "Colori, luce e stile pensati in modo coerente per un'identità forte. Ogni foto è immediatamente riconoscibile come tua." },
-            { n: '06', title: "Diritti d'uso completi",         text: "Le foto sono tue, per sempre, su tutti i canali, senza limitazioni o royalty. Investimento una tantum, utilizzo illimitato." },
+            { n: '01', title: 'Shooting ambienti completo',     text: 'Sala, cucina, terrazza, bar, dettagli architettonici. Ogni spazio del tuo locale fotografato per raccontare l\'atmosfera che offri.' },
+            { n: '02', title: 'Shooting piatti e prodotti',     text: 'Food photography professionale che valorizza ogni elemento del menù. Colori, texture, presentazione. Tutto al suo meglio.' },
+            { n: '03', title: 'Shooting staff e persone',       text: 'Il team che dà vita al locale. Ritratti autentici che trasmettono professionalità e umanità, il cuore di ogni attività.' },
+            { n: '04', title: 'Formati per tutti i canali',     text: 'Formati per web, social e stampa. Un solo shooting produce materiale ottimizzato per ogni uso.' },
+            { n: '05', title: 'Identità visiva coerente',       text: 'Colori, luce e stile pensati per un\'identità forte. Ogni foto è immediatamente riconoscibile come tua.' },
+            { n: '06', title: 'Diritti d\'uso completi',         text: 'Le foto sono tue, per sempre, su tutti i canali, senza limitazioni. Investimento una tantum, utilizzo illimitato.' },
           ].map((b) => (
             <div key={b.n} className="sv-benefit">
               <div className="sv-benefit-num">{b.n}</div>
@@ -211,10 +208,10 @@ export default function A360Page() {
             Pronto a dare una voce<br />visiva alla tua <em>attività?</em>
           </h2>
           <p className="sv-cta-sub">
-            Prenota chiamata gratuita di 30 minuti. Parliamo del tuo progetto e costruiamo insieme l'identità visiva che meriti.
+            Prenota la call gratuita di 30 minuti. Parliamo del progetto e costruiamo insieme i punti forti da comunicare.
           </p>
           <a href="https://calendly.com/sara-ferrara" className="btn-white">
-            Prenota chiamata gratuita →
+            Prenota la chiamata gratuita
           </a>
           <p className="sv-cta-note">Nessun impegno · Gratuita · 30 minuti</p>
         </div>

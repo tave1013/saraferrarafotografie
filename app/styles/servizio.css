@@ -604,7 +604,13 @@
   .sv-riconosci, .sv-gallery, .sv-ottieni,
   .sv-process, .sv-faq, .sv-cta,
   .sv-story-section { padding-left: 5%; padding-right: 5%; padding-top: 4rem; padding-bottom: 4rem; }
-  .sv-story-section { padding: 4rem 0; background: transparent; }
+  .sv-story-section {
+    padding: 4rem 0;
+    background: transparent;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
   .sv-gallery-grid { grid-template-columns: 1fr; grid-template-rows: 260px 200px 200px 200px; }
   .sv-story-card {
     width: 78vw;

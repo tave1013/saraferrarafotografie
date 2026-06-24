@@ -8,27 +8,35 @@ import './styles/sara.css';
 // ─── DATI (modifica qui testi, clienti, recensioni ecc.) ─────────────────────
 
 const CLIENTS = [
-  'Mare di Vino',
+  'Don ferrante Hotel',
+  'Don ferrante Ristorante',
+  'MareDiVino',
   'Osteria Italia',
-  'Ristorante Ponte Sesia',
+  'PizzArt',
+  'Ponte sesia',
+  'Tyver',
 ];
 
 const SERVICES = [
   {
     num: '01', icon: '📱', tag: 'Contenuti Social', name: 'Fotografia Social',
-    desc: "Immagini coerenti e costanti per Instagram, Facebook e Google. Scatto mese per mese per mantenere la tua comunicazione sempre fresca e professionale.",
+    desc: "Contenuti fotografici programmati ogni 1 o 2 mesi per mantenere coerente e costante la tua comunicazione social. Scatti mirati, organizzati, pronti per essere pubblicati.",
+    name: 'Shot dopo Shot',
     link: 'Scopri come funziona',
     href: '/servizi/social',
   },
   {
     num: '02', icon: '✨', tag: 'Il pacchetto completo', name: 'A 360°',
-    desc: "Il servizio ideale se stai aprendo o rinnovando. Portfolio completo, immagini per tutti i canali, shooting dell'ambiente e dei piatti. Tutto in un'unica sessione strategica.",
+    desc: "Uno shooting completo per costruire un archivio di immagini che racconta la tua attività a tutto tondo. Dall'atmosfera ai piatti, dai dettagli all'identità.",
+    name: 'Il Menu Degustazione',
+    accent: true,
     link: 'Scopri il pacchetto completo',
     href: '/servizi/a-360',
   },
   {
     num: '03', icon: '🥂', tag: 'Reportage', name: 'Racconta il tuo evento',
-    desc: "Serate speciali, lanci di prodotto, inaugurazioni. Documento ogni momento importante della tua attività con discrezione e occhio professionale.",
+    desc: "Un evento dura poche ore. Le immagini restano per sempre. Documento ogni momento speciale con discrezione e occhio professionale.",
+    name: 'I Brindisi',
     link: 'Racconta il tuo evento',
     href: '/servizi/eventi',
   },
@@ -43,11 +51,75 @@ const PORTFOLIO_ITEMS = [
 ];
 
 const CAROUSEL_ITEMS = [
-  { src: '/foto/6.webp', alt: 'Calice di vino in sala',          client: 'Ristorante Ponte Sesia', title: 'Shooting mensile social',   desc: "Contenuti fotografici mensili per mantenere coerenza sui social. Aumento del 40% nell'engagement dopo 3 mesi." },
-  { src: '/foto/7.webp', alt: 'Piatto del nuovo menù',           client: 'Osteria Italia',         title: 'Lancio nuovo menù',         desc: "Servizio completo in occasione del lancio stagionale. Foto piatti, ambiente e personale per comunicazione integrata." },
-  { src: '/foto/8.webp', alt: 'Dettaglio ambiente del locale',   client: 'Mare di Vino',           title: 'Identità visiva completa',  desc: "Da zero a portfolio completo. Shooting di 2 giorni che ha ridefinito l'immagine della struttura online." },
-  { src: '/foto/9.webp', alt: 'Cocktail in controluce',          client: 'Ristorante Ponte Sesia', title: 'Apertura nuovo locale',     desc: "Servizio A 360° in occasione dell'apertura. Ambiente, cocktail, personale e evento inaugurale." },
-  { src: '/foto/10.webp',alt: 'Pizza appena servita al tavolo',  client: 'Osteria Italia',         title: 'Restyling social',          desc: "Rifacimento completo dell'identità Instagram. Nuova palette visiva e shooting mensile." },
+  { 
+    slug: 'shooting-mensile-social-ponte-sesia',
+    src: '/foto/Ponte-sesia-4.webp', alt: 'Ponte Sesia - cover',          client: 'Ponte sesia', title: 'Shooting mensile social',   
+    desc: "Contenuti fotografici mensili per mantenere coerenza sui social. Aumento del 40% nell'engagement dopo 3 mesi.",
+    heroText: "Contenuti freschi ogni mese per mantenere il tuo profilo social vivo e coerente. Abbiamo aumentato l'engagement del 40% in 3 mesi.",
+    fullDesc: "Un ristorante bella costruito ha bisogno di una comunicazione costante. Grazie a shooting mensili programmati, il Ristorante Ponte Sesia mantiene il suo profilo social sempre fresco e riconoscibile.",
+    gallery: ['/foto/Ponte-sesia-1.webp','/foto/Ponte-sesia-2.webp','/foto/Ponte-sesia-3.webp'],
+    testimonial: { init: 'M', name: 'Marco, Ristorante Ponte Sesia', rating: 5, text: 'Sara è stata fantastica. Ogni mese arrivano foto perfette per i nostri social, senza stress. Il nostro engagement è cresciuto veramente tanto.' }
+  },
+  { 
+    slug: 'identita-visiva-mare-di-vino',
+    src: '/foto/Mare Divino-1.webp', alt: 'Mare Divino - cover', client: 'Mare Divino', title: 'Identità visiva completa',
+    desc: "Da zero a portfolio completo. Shooting di 2 giorni che ha ridefinito l'immagine della struttura online.",
+    heroText: "Da zero a identità visiva completa in 2 giorni di shooting intenso.",
+    fullDesc: "Mare di Vino stava aprendo e aveva bisogno di un'identità visiva forte da zero. Due giorni di shooting strategico hanno prodotto un portfolio completo utilizzabile su tutti i canali.",
+    gallery: [
+      '/foto/Mare Divino-1.webp',
+      '/foto/Mare Divino-2.webp',
+      '/foto/Mare Divino-3.webp',
+      '/foto/Mare Divino-4.webp'
+    ],
+    testimonial: { init: 'V', name: 'Valentina, Mare di Vino', rating: 5, text: 'Abbiamo potuto aprire con una comunicazione professionale da subito. Tutte le foto erano pronte, coerenti, e rispecchiavano davvero lo stile del nostro locale. Grazie Sara!' }
+  },
+  
+  { 
+    slug: 'restyling-social-osteria',
+    src: '/foto/10.webp',alt: 'Pizza appena servita al tavolo',  client: 'Osteria Italia',         title: 'Restyling social',          
+    desc: "Rifacimento completo dell'identità Instagram. Nuova palette visiva e shooting mensile.",
+    heroText: "Restyling totale: nuova palette, nuovi contenuti, nuovo engagement.",
+    fullDesc: "Osteria Italia aveva bisogno di una svolta sul suo profilo Instagram. Abbiamo ripensato completamente l'identità visiva con una nuova palette colore e contenuti freschi programmati mensilmente.",
+    gallery: ['/foto/10.webp', '/foto/3.webp', '/foto/7.webp', '/foto/2.webp'],
+    testimonial: { init: 'E', name: 'Erica, Social Manager Osteria', rating: 5, text: 'Il cambio di look è stato immediato e positivo. I followers hanno reagito bene, i like sono aumentati e soprattutto sembra che il brand respiri.' }
+  },
+  { 
+    slug: 'don-ferrante-hotel',
+    src: '/foto/Don-ferrante-hotel-14.webp', alt: 'Don Ferrante Hotel - cover', client: 'Don ferrante Hotel', title: 'Hospitality e immagine',
+    desc: 'Servizio fotografico per struttura ricettiva, immagini per sito e canali.',
+    heroText: 'Immagini che raccontano l\'accoglienza e il carattere dell\'hotel.',
+    fullDesc: 'Servizio per hotel: camere, ambienti comuni e dettagli per comunicazione web e adv.',
+    gallery: ['/foto/Don-ferrante-hotel-14.webp', '/foto/Don-ferrante-hotel-1.webp', '/foto/Don-ferrante-hotel-2.webp'],
+    testimonial: { init: 'D', name: 'Don Ferrante Team', rating: 5, text: 'Fotografie che hanno valorizzato la struttura.' }
+  },
+  { 
+    slug: 'don-ferrante-ristorante',
+    src: '/foto/Don-ferrante-ristorante-10.webp', alt: 'Don Ferrante Ristorante - cover', client: 'Don ferrante Ristorante', title: 'Menu e storytelling',
+    desc: 'Shooting per ristorante: piatti, chef e atmosfera per il lancio del menu.',
+    heroText: 'Raccontare il menu attraverso immagini che invogliano.',
+    fullDesc: 'Servizio fotografico mirato al lancio del nuovo menu e al materiale per i social.',
+    gallery: ['/foto/Don-ferrante-ristorante-10.webp', '/foto/Don-ferrante-ristorante-3.webp'],
+    testimonial: { init: 'F', name: 'Francesco, Don Ferrante', rating: 5, text: 'Immagini perfette per il nostro rilancio.' }
+  },
+  {
+    slug: 'pizzart',
+    src: '/foto/Pizzart-8.webp', alt: 'PizzArt - cover', client: 'PizzArt', title: 'Street to table',
+    desc: 'Servizio per pizzeria con focus su dettaglio e impiattamento.',
+    heroText: 'Foto che esaltano la materia prima e il servizio.',
+    fullDesc: 'Shooting dedicato a pizzerie e locali informali con contenuti per social e menù.',
+    gallery: ['/foto/Pizzart-8.webp', '/foto/Pizzart-1.webp', '/foto/Pizzart-2.webp', '/foto/Pizzart-3.webp', '/foto/Pizzart-4.webp'],
+    testimonial: { init: 'P', name: 'Piero, PizzArt', rating: 5, text: 'Nuovi contenuti che funzionano subito.' }
+  },
+  {
+    slug: 'tyver',
+    src: '/foto/Tyver-1.webp', alt: 'Tyver - cover', client: 'Tyver', title: 'Identità e immagine',
+    desc: 'Servizio completo per definire l\'identità visiva del locale.',
+    heroText: 'Costruiamo insieme un linguaggio fotografico distintivo.',
+    fullDesc: 'Shooting strategico pensato per comunicazione integrata e materiali promozionali.',
+    gallery: ['/foto/Tyver-1.webp', '/foto/Tyver-2.webp', '/foto/Tyver-3.webp', '/foto/Tyver-4.webp'],
+    testimonial: { init: 'T', name: 'Team Tyver', rating: 5, text: 'Risultati concreti nella comunicazione.' }
+  },
 ];
 
 const REVIEWS = [
@@ -86,12 +158,12 @@ const FAQS = [
     a: 'No, mi concentro su quello che so fare meglio: organizzare e realizzare servizi fotografici di qualità. Se hai bisogno anche di gestione social, posso metterti in contatto con Social Media Manager fidate con cui collaboro regolarmente.'
   },
   {
-    q: 'In quali zone lavori?',
-    a: 'Sono basata in Brianza e opero principalmente nelle province di Milano, Monza, Como, Lecco e Varese. Mi trovi dove ti serve.'
+    q: 'In quali zone lavori e sei disponibile per trasferte?',
+    a: 'Sono basata in Brianza e opero principalmente nelle province di Milano, Monza, Como, Lecco e Varese. Sono disponibile per trasferte nel Nord Italia: se la tua attività si trova fuori da queste zone, scrivimi e valutiamo insieme come organizzare tutto nel modo migliore.'
   },
   {
-    q: 'Sei disponibile per trasferte?',
-    a: 'Sì, sono disponibile per trasferte nel Nord Italia. Se la tua attività si trova fuori dalle province abituali, scrivimi: valutiamo insieme come organizzare tutto nel modo migliore.'
+    q: 'Come devo prepararmi per il giorno dello shooting?',
+    a: 'Non devi preoccuparti di niente, ci penso io. Prima dello shooting ti spiego esattamente cosa fare sulla base del servizio che abbiamo costruito insieme. In generale è utile che il locale sia in ordine e che ci sia qualcuno disponibile ad affiancarmi durante la giornata. Per il resto, arrivo preparata e con un piano chiaro: tutto quello che devi fare è essere te stesso.'
   },
 ];
 
@@ -105,12 +177,17 @@ export default function HomePage() {
   const loopedCarouselItems                = [...CAROUSEL_ITEMS, ...CAROUSEL_ITEMS, ...CAROUSEL_ITEMS];
 
   useEffect(() => {
+    document.documentElement.classList.add('js');
+
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); }),
       { threshold: 0.1 }
     );
     document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove('js');
+    };
   }, []);
 
   const scrollTo = (id) => {
@@ -248,7 +325,17 @@ export default function HomePage() {
       {/* ── LOGOS ── */}
       <div className="logos-bar">
         <span className="logos-label">Hanno lavorato con me</span>
-        {CLIENTS.map((c) => <span key={c} className="logo-item">{c}</span>)}
+        {(() => {
+          const allowed = [
+            'Don ferrante Hotel',
+            'MareDiVino',
+            'Osteria Italia',
+            'PizzArt',
+            'Ponte sesia',
+            'Tyver',
+          ];
+          return allowed.map((c) => <span key={c} className="logo-item">{c}</span>);
+        })()}
       </div>
 
       {/* ── ABOUT ── */}
@@ -269,10 +356,13 @@ export default function HomePage() {
           <div className="section-eyebrow">Chi sono</div>
           <h2 className="section-title">Non sono solo<br />una fotografa.<br /><em>Sono la tua alleata.</em></h2>
           <br />
-          <p>Ciao, mi chiamo Sara! Sono una fotografa specializzata nel settore <strong>food & beverage</strong>.</p>
-          <p>Grazie ai miei servizi, aiuto <strong>attività</strong> e <strong>liberi professionisti</strong> a trasformare ciò che fanno in un <strong>racconto visivo coerente e riconoscibile</strong>, attraverso <strong>percorsi personalizzati</strong> che raccontano l'anima del locale, ne esprimono il carattere e traducono la loro identità in <strong>immagini che parlano davvero al pubblico</strong>.</p>
+          <p>Ciao, mi chiamo <strong>Sara</strong>! Sono una <strong>fotografa specializzata nel settore food & beverage</strong>. Sono cresciuta in una famiglia in cui il cibo era cultura, tradizione e identità: quella curiosità mi accompagna in ogni locale che fotografo. Ho studiato all'<strong>Accademia di Brera</strong>, mi sono formata in fotografia professionale e ho approfondito il <strong>marketing digitale</strong> perché capire la comunicazione cambia il modo in cui si scatta.</p>
+
+          <p><strong>Le mie foto non devono solo essere belle. Devono funzionare.</strong> Quando arrivo con la macchina fotografica non sei solo un cliente: sei un'attività con una <strong>storia da raccontare</strong> e un pubblico da conquistare.</p>
+
+          <p>Aiuto ristoranti, locali e liberi professionisti a trasformare la loro identità in <strong>immagini coerenti e riconoscibili</strong>, che parlano alle persone giuste e portano <strong>risultati concreti</strong>.</p>
           <div className="about-btns">
-            <button className="btn-primary" onClick={() => scrollTo('contatti')}>Parliamo del tuo progetto</button>
+            <button className="btn-primary" onClick={() => scrollTo('contatti')}>Parlami della tua attività</button>
           </div>
         </div>
       </section>
@@ -293,7 +383,7 @@ export default function HomePage() {
         </div>
         <div className="services-grid fade-up">
           {SERVICES.map((s) => (
-            <Link key={s.num} href={s.href} className="service-card">
+            <Link key={s.num} href={s.href} className={`service-card ${s.accent ? 'service-card--accent' : ''}`}>
               <div className="service-num">{s.num}</div>
               <div className="service-icon">{s.icon}</div>
               <div className="service-tagline">{s.tag}</div>
@@ -325,14 +415,10 @@ export default function HomePage() {
                   fill
                   sizes="(max-width: 900px) 100vw, 33vw"
                   style={{ objectFit: 'cover' }}
+                  className="portfolio-img"
                 />
               </div>
-              <div className="portfolio-overlay">
-                <div className="portfolio-overlay-text">
-                  <h4>{item.client}</h4>
-                  <p>{item.type}</p>
-                </div>
-              </div>
+              <div className="portfolio-overlay" />
             </div>
           ))}
         </div>
@@ -347,7 +433,11 @@ export default function HomePage() {
         <div className="carousel-track-wrap" ref={carouselWrapRef}>
           <div className="carousel-track" ref={trackRef}>
             {loopedCarouselItems.map((c, i) => (
-              <div key={`${c.src}-${i}`} className="carousel-card">
+              <Link 
+                key={`${c.src}-${i}`} 
+                href={`/casi-studio/${c.slug}`}
+                className="carousel-card"
+              >
                 <div className="carousel-img">
                   <Image
                     src={c.src}
@@ -362,7 +452,7 @@ export default function HomePage() {
                   <h4 className="carousel-title">{c.title}</h4>
                   <p className="carousel-desc">{c.desc}</p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
