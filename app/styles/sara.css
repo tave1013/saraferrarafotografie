@@ -14,11 +14,14 @@
   --gold: #C9A96E;
 }
 
+/* Prevent horizontal overflow and ensure consistent box-sizing */
+html, body { overflow-x: hidden; }
+* { box-sizing: border-box; }
+
 body {
   font-family: 'Jost', sans-serif;
   background: var(--warm-white);
   color: var(--charcoal);
-  overflow-x: clip;
 }
 
 /* ─────────────────────────────────────────
@@ -424,6 +427,17 @@ body {
   padding: 2rem;
 }
 
+/* Ensure images and large media never exceed viewport width */
+img, picture, video, .photo-placeholder, .portfolio-ph, .carousel-img, .hero-photo-wrap, .cs-hero-photo {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Defensive overflow hidden for hero and case-study photo containers */
+.hero, .hero-image, .cs-hero-photo, .cs-hero-right, .cs-hero-photo > div {
+  overflow-x: hidden;
+}
+
 .ph-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.6; }
 
 /* ─────────────────────────────────────────
@@ -665,6 +679,8 @@ section { padding: 6rem 5%; }
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
+  /* allow browser to handle gesture direction so vertical drags scroll the page */
+  touch-action: auto;
   touch-action: pan-x;
 }
 .carousel-track-wrap::-webkit-scrollbar { display: none; }
